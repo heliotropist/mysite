@@ -25,4 +25,4 @@ jobs:
           api_key: ${{ secrets.NEOCITIES_API_TOKEN }}
           cleanup: false
           neocities_supporter: false
-          dist_dir: public
+          dist_dir: site
