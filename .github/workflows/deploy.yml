@@ -1,7 +1,16 @@
+# most of this is from bcomnes's deploy-to-neocities
+# https://github.com/marketplace/actions/deploy-to-neocities
+
 name: deploy
+
 on:
   push:
     branches: [main]
+
+concurrency:
+  group: deploy
+  cancel-in-progress: true
+
 jobs:
   deploy:
     runs-on: ubuntu-latest
@@ -13,6 +22,7 @@ jobs:
       - run: python build_feed.py
       - uses: bcomnes/deploy-to-neocities@v3
         with:
-          api_token: ${{ secrets.NEOCITIES_API_TOKEN }}
-          dist_dir: site
+          api_key: ${{ secrets.NEOCITIES_API_TOKEN }}
           cleanup: false
+          neocities_supporter: false
+          dist_dir: public
