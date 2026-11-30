@@ -20,7 +20,7 @@ a {
   height: 160px;
   z-index: 100;
 
-  background-image: url("/site/img/signs.png");
+  background-image: url("/img/signs.png");
   background-repeat: repeat-x;
   background-position: bottom left;
   background-size: auto auto;
